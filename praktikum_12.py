@@ -1,4 +1,4 @@
-"""Implementasi Binary Heap kustom (MinHeap) berbasis Array 1D (0-based index)."""
+"""Implementasi Binary Heap kustom (MinHeap/MaxHeap) berbasis Array 1D."""
 
 
 class MinHeap:
@@ -75,18 +75,111 @@ class MinHeap:
             i = smallest
 
 
-if __name__ == "__main__":
+class MaxHeap:
+    """Implementasi Max-Heap Kustom berbasis Array 1D (0-based index)."""
+
+    def __init__(self):
+        self._heap = []
+
+    def __len__(self):
+        return len(self._heap)
+
+    def is_empty(self):
+        return len(self._heap) == 0
+
+    def _parent(self, i):
+        return (i - 1) // 2
+
+    def _left(self, i):
+        return 2 * i + 1
+
+    def _right(self, i):
+        return 2 * i + 2
+
+    def insert(self, value):
+        """Menyisipkan elemen baru dan menjaga sifat Max-Heap - O(log N)."""
+        self._heap.append(value)
+        self._heapify_up(len(self._heap) - 1)
+
+    def _heapify_up(self, i):
+        while i > 0 and self._heap[i] > self._heap[self._parent(i)]:
+            p = self._parent(i)
+            self._heap[i], self._heap[p] = self._heap[p], self._heap[i]
+            i = p
+
+    def extract_max(self):
+        """Menghapus dan mengembalikan elemen terbesar (Root) - O(log N)."""
+        if self.is_empty():
+            raise IndexError("Heap Underflow: Heap kosong!")
+
+        max_val = self._heap[0]
+        last_val = self._heap.pop()
+
+        if not self.is_empty():
+            self._heap[0] = last_val
+            self._heapify_down(0)
+
+        return max_val
+
+    def _heapify_down(self, i):
+        n = len(self._heap)
+        while True:
+            largest = i
+            left = self._left(i)
+            right = self._right(i)
+
+            if left < n and self._heap[left] > self._heap[largest]:
+                largest = left
+            if right < n and self._heap[right] > self._heap[largest]:
+                largest = right
+
+            if largest == i:
+                break
+
+            self._heap[i], self._heap[largest] = (
+                self._heap[largest],
+                self._heap[i],
+            )
+            i = largest
+
+
+def heap_sort_ascending(data_list):
+    """Mengurutkan daftar angka dari kecil ke besar menggunakan MinHeap."""
     heap = MinHeap()
-    data = [40, 20, 60, 10, 50, 30]
+    for item in data_list:
+        heap.insert(item)
 
-    for value in data:
-        heap.insert(value)
+    sorted_result = []
+    while not heap.is_empty():
+        sorted_result.append(heap.extract_min())
+    return sorted_result
 
-    print(f"Array internal: {heap._heap}")
-    print(f"Peek (elemen terkecil): {heap.peek()}")
 
-    first = heap.extract_min()
-    print(f"extract_min() ke-1: {first} | _heap: {heap._heap}")
+if __name__ == "__main__":
+    # Tugas 1
+    # heap = MinHeap()
+    # data = [40, 20, 60, 10, 50, 30]
 
-    second = heap.extract_min()
-    print(f"extract_min() ke-2: {second} | _heap: {heap._heap}")
+    # for value in data:
+    #     heap.insert(value)
+
+    # print(f"Array internal: {heap._heap}")
+    # print(f"Peek (elemen terkecil): {heap.peek()}")
+
+    # first = heap.extract_min()
+    # print(f"extract_min() ke-1: {first} | _heap: {heap._heap}")
+
+    # second = heap.extract_min()
+    # print(f"extract_min() ke-2: {second} | _heap: {heap._heap}")
+
+    # Tugas 2:
+    max_heap = MaxHeap()
+    for value in [90, 80, 70, 30, 10, 60, 50]:
+        max_heap.insert(value)
+    print(f"\nMaxHeap awal: {max_heap._heap}")
+    max_heap.insert(95)
+    print(f"Setelah insert(95): {max_heap._heap}")
+    print(f"extract_max(): {max_heap.extract_max()} | _heap: {max_heap._heap}")
+
+    raw = [38, 27, 43, 3, 9, 82, 10]
+    print(f"heap_sort_ascending({raw}): {heap_sort_ascending(raw)}")
