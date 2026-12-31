@@ -155,6 +155,32 @@ def heap_sort_ascending(data_list):
     return sorted_result
 
 
+class TaskPriorityQueue:
+    """ADT Priority Queue untuk penjadwalan tugas CPU berbasis MinHeap."""
+
+    def __init__(self):
+        self._heap = MinHeap()
+        # Pemecah seri (tie-breaker) urutan FIFO jika prioritas sama
+        self._counter = 0
+
+    def is_empty(self):
+        return self._heap.is_empty()
+
+    def insert_task(self, priority, task_name):
+        """Menambahkan tugas dengan prioritas (angka kecil = lebih mendesak)."""
+        # Tuple (priority, counter, task_name) menjamin perbandingan aman & stabil
+        self._heap.insert((priority, self._counter, task_name))
+        self._counter += 1
+
+    def get_highest_priority_task(self):
+        """Mengambil dan menghapus tugas paling mendesak."""
+        if self.is_empty():
+            raise IndexError("Antrean tugas kosong!")
+
+        priority, _, task_name = self._heap.extract_min()
+        return (priority, task_name)
+
+
 if __name__ == "__main__":
     # Tugas 1
     # heap = MinHeap()
@@ -173,13 +199,30 @@ if __name__ == "__main__":
     # print(f"extract_min() ke-2: {second} | _heap: {heap._heap}")
 
     # Tugas 2:
-    max_heap = MaxHeap()
-    for value in [90, 80, 70, 30, 10, 60, 50]:
-        max_heap.insert(value)
-    print(f"\nMaxHeap awal: {max_heap._heap}")
-    max_heap.insert(95)
-    print(f"Setelah insert(95): {max_heap._heap}")
-    print(f"extract_max(): {max_heap.extract_max()} | _heap: {max_heap._heap}")
+    # max_heap = MaxHeap()
+    # for value in [90, 80, 70, 30, 10, 60, 50]:
+    #     max_heap.insert(value)
+    # print(f"\nMaxHeap awal: {max_heap._heap}")
+    # max_heap.insert(95)
+    # print(f"Setelah insert(95): {max_heap._heap}")
+    # print(f"extract_max(): {max_heap.extract_max()} | _heap: {max_heap._heap}")
 
-    raw = [38, 27, 43, 3, 9, 82, 10]
-    print(f"heap_sort_ascending({raw}): {heap_sort_ascending(raw)}")
+    # raw = [38, 27, 43, 3, 9, 82, 10]
+    # print(f"heap_sort_ascending({raw}): {heap_sort_ascending(raw)}")
+
+    # Tugas 3
+    pq = TaskPriorityQueue()
+    tasks = [
+        (3, "Compile Kode User"),
+        (1, "Interrupt Keyboard"),
+        (5, "Update Antivirus"),
+        (1, "Handle Memory Fault"),
+        (2, "Render Frame UI"),
+    ]
+    for priority, task_name in tasks:
+        pq.insert_task(priority, task_name)
+
+    print("\nUrutan eksekusi tugas CPU:")
+    while not pq.is_empty():
+        priority, task_name = pq.get_highest_priority_task()
+        print(f"Prioritas {priority}: {task_name}")

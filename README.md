@@ -25,3 +25,11 @@ insert(95): 95 ditambahkan di akhir, lalu naik dengan menukar posisi terhadap 30
 
 extract_max(): 95 diambil, 30 dipindahkan ke root, lalu turun dengan menukar posisi terhadap 90 dan 80.
 [90, 80, 70, 30, 10, 60, 50]
+
+---
+
+### Pertanyaan Analisis 3
+
+![Hasil Tugas 3](./img/tugas3.png)
+
+counter menjadi penentu saat prioritas sama, sehingga tugas yang masuk lebih dulu dikerjakan lebih dulu (FIFO). Tanpa counter, Python membandingkan nama tugas secara alfabetis, sehingga "Handle Memory Fault" akan mendahului "Interrupt Keyboard
