@@ -39,3 +39,7 @@ counter menjadi penentu saat prioritas sama, sehingga tugas yang masuk lebih dul
 ## Hasil Unittest
 
 ![Hasil Unittest](./img/tugas4.png)
+
+## Studi Kasus
+
+![Hasil Unittest](./img/studi-kasus.png)
