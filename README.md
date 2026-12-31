@@ -39,5 +39,3 @@ counter menjadi penentu saat prioritas sama, sehingga tugas yang masuk lebih dul
 ## Hasil Unittest
 
 ![Hasil Unittest](./img/tugas4.png)
-
-Menjalankan `python -m unittest test_praktikum_12.py`: 5 tes lulus (`OK`), mencakup operasi MinHeap, MaxHeap, `heap_sort_ascending()`, tie-breaker `TaskPriorityQueue`, serta penanganan `IndexError` saat heap/antrean kosong.
