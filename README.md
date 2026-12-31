@@ -33,3 +33,11 @@ extract_max(): 95 diambil, 30 dipindahkan ke root, lalu turun dengan menukar pos
 ![Hasil Tugas 3](./img/tugas3.png)
 
 counter menjadi penentu saat prioritas sama, sehingga tugas yang masuk lebih dulu dikerjakan lebih dulu (FIFO). Tanpa counter, Python membandingkan nama tugas secara alfabetis, sehingga "Handle Memory Fault" akan mendahului "Interrupt Keyboard
+
+---
+
+## Hasil Unittest
+
+![Hasil Unittest](./img/tugas4.png)
+
+Menjalankan `python -m unittest test_praktikum_12.py`: 5 tes lulus (`OK`), mencakup operasi MinHeap, MaxHeap, `heap_sort_ascending()`, tie-breaker `TaskPriorityQueue`, serta penanganan `IndexError` saat heap/antrean kosong.
